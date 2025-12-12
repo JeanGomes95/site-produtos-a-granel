@@ -1,0 +1,381 @@
+/* =========================================
+   STYLE.CSS - VERSÃO FINAL RESPONSIVA 📱💻
+   Edson Lemes Produtos a Granel
+   ========================================= */
+
+/* --- PALETA DE CORES --- */
+:root {
+    --cor-primaria: #77D353; /* Verde Claro da Logo */
+    --cor-texto-card: #ffffff; /* Texto Branco para cards verdes */
+    --cor-fundo: #ffffff;    /* Branco padrão */
+    --cor-cinza: #333333;    /* Cinza Escuro para textos gerais */
+}
+
+/* --- CONFIGURAÇÕES GERAIS --- */
+* {
+    box-sizing: border-box; /* Garante que padding não aumente o tamanho dos elementos */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: var(--cor-cinza);
+    line-height: 1.6;
+    background-color: var(--cor-fundo);
+    background-image: url('https://www.transparenttextures.com/patterns/snow.png');
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Garante que imagens nunca ultrapassem a largura da tela */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* --- CABEÇALHO (HEADER) --- */
+header {
+    background-color: var(--cor-primaria);
+    color: #000;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header h1 {
+    margin: 0;
+    font-size: clamp(1.5rem, 4vw, 2rem); /* Tamanho do texto se ajusta entre 1.5 e 2rem */
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+/* --- MENU DE NAVEGAÇÃO --- */
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0 0 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* Permite quebrar linha no celular */
+    gap: 15px; /* Espaço entre os links */
+}
+
+nav ul li {
+    margin: 0; /* Remove margem lateral antiga */
+}
+
+nav a {
+    color: #000;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    padding: 5px 10px; /* Aumenta a área de toque no celular */
+    transition: opacity 0.3s;
+    display: inline-block;
+}
+
+nav a:hover {
+    color: #fff;
+    background-color: rgba(0,0,0,0.1);
+    border-radius: 4px;
+}
+
+/* --- HERO (DESTAQUE DA PÁGINA INICIAL) --- */
+.hero {
+    background-image: url('https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-color: rgba(119, 211, 83, 0.9); 
+    background-blend-mode: multiply;
+    color: #fff;
+    padding: 80px 20px; /* Reduzi um pouco para telas menores */
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: clamp(2rem, 5vw, 3.5rem); /* Fonte responsiva */
+    margin-bottom: 10px;
+    font-weight: 800;
+    color: #000;
+    text-shadow: 0px 0px 10px rgba(255,255,255,0.5);
+}
+
+.hero p {
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    max-width: 600px;
+    margin: 0 auto 20px auto;
+}
+
+.botao-destaque {
+    background-color: #000;
+    color: var(--cor-primaria);
+    padding: 15px 35px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 20px;
+    transition: transform 0.2s;
+    border: 2px solid #000;
+}
+
+.botao-destaque:hover {
+    transform: scale(1.05);
+    background-color: transparent;
+    color: #000;
+}
+
+/* --- ESTRUTURA DE CONTEÚDO --- */
+.container {
+    padding: 40px 20px;
+    max-width: 1200px; /* Limita a largura em telas gigantes */
+    width: 100%;
+    margin: auto;
+    text-align: center;
+    flex: 1;
+}
+
+.titulo-pagina {
+    color: #000;
+    border-bottom: 4px solid var(--cor-primaria);
+    display: inline-block;
+    padding-bottom: 10px;
+    margin-bottom: 40px;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 800;
+}
+
+/* --- GRID DE PRODUTOS RESPONSIVO --- */
+.lista-produtos {
+    display: grid;
+    /* Cria colunas automaticamente:
+       Mínimo de 200px, Máximo de 1 fração do espaço disponível.
+       Isso faz caber 1 card no celular, 2 no tablet, 4 no PC... */
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 25px;
+    justify-content: center;
+}
+
+/* --- ESTILO PADRÃO DOS CARDS --- */
+.card {
+    background-color: var(--cor-primaria); 
+    color: var(--cor-texto-card); 
+    border: none;
+    border-radius: 15px;
+    padding: 20px;
+    /* Removemos width fixo para o grid controlar */
+    width: 100%; 
+    transition: all 0.3s;
+    box-shadow: 0 10px 20px rgba(119, 211, 83, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centraliza conteúdo do card */
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(119, 211, 83, 0.6);
+}
+
+.card h3 {
+    margin-top: 15px;
+    font-size: 1.2rem;
+    color: #000;
+    font-weight: 800;
+}
+
+/* --- IMAGENS DOS PRODUTOS --- */
+.foto-produto {
+    width: 100%;
+    height: 180px; /* Aumentei um pouco */
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 5px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    border: 3px solid #fff; 
+    background-color: #fff;
+}
+
+.foto-produto:hover {
+    opacity: 0.9;
+}
+
+/* --- FORMULÁRIO DE CONTATO --- */
+form {
+    max-width: 500px;
+    width: 100%; /* Ocupa 100% no celular */
+    margin: auto;
+    text-align: left;
+}
+label { display: block; margin-bottom: 5px; font-weight: bold; }
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem; /* Evita zoom automático no iPhone ao digitar */
+}
+input:focus, textarea:focus { outline: none; border-color: var(--cor-primaria); }
+
+button {
+    background-color: var(--cor-primaria);
+    color: #000;
+    border: none;
+    padding: 15px 20px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.1rem;
+    width: 100%;
+    border-radius: 8px;
+    transition: background 0.3s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+button:hover { background-color: #6bc248; transform: translateY(-2px); }
+
+/* --- RODAPÉ --- */
+footer {
+    background-color: var(--cor-primaria);
+    color: #000;
+    text-align: center;
+    padding: 30px 10px;
+    margin-top: auto;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* =========================================
+   ESTILOS DO MODAL RESPONSIVO
+   ========================================= */
+.modal-container { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.8); backdrop-filter: blur(5px); }
+
+.modal-content { 
+    background-color: #fff; 
+    margin: 10% auto; /* Margem maior no topo */
+    padding: 25px; 
+    border: 4px solid var(--cor-primaria); 
+    border-radius: 20px; 
+    width: 90%; /* Ocupa 90% da tela no celular */
+    max-width: 600px; /* Mas trava em 600px no computador */
+    position: relative; 
+    text-align: left; 
+    animation: surgir 0.4s ease-out; 
+}
+
+@keyframes surgir { from {transform: translateY(50px); opacity: 0;} to {transform: translateY(0); opacity: 1;} }
+
+.fechar-modal { 
+    color: #ccc; 
+    position: absolute; 
+    top: 10px; 
+    right: 15px; 
+    font-size: 40px; 
+    font-weight: bold; 
+    cursor: pointer; 
+    line-height: 1; 
+    transition: color 0.3s;
+    /* Área de toque maior para fechar no celular */
+    padding: 10px;
+}
+.fechar-modal:hover { color: var(--cor-primaria); }
+
+.modal-titulo { color: #000; margin-top: 0; border-bottom: 2px solid var(--cor-primaria); padding-bottom: 10px; font-size: clamp(1.4rem, 4vw, 1.8rem); line-height: 1.2; padding-right: 30px; /* Espaço para não bater no X */ }
+
+.detalhe-box { margin-top: 20px; }
+.detalhe-box h4 { margin-bottom: 8px; color: #000; font-size: 1.1rem; display: flex; align-items: center; font-weight: bold;}
+.detalhe-box h4::before { content: '🌿'; margin-right: 8px; }
+.detalhe-box p { margin-top: 0; margin-bottom: 15px; color: #555; background-color: #f0fdf4; padding: 12px; border-radius: 8px; border-left: 5px solid var(--cor-primaria); font-size: 0.95rem; }
+
+/* --- EFEITO DE NEVE CAINDO --- */
+.neve-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.floco-de-neve {
+    position: absolute;
+    top: -10px;
+    color: #fff;
+    text-shadow: 0 0 5px #000;
+    font-size: 1em;
+    opacity: 0.8;
+    animation-name: cair-neve;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes cair-neve {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+
+/* =========================================
+   ESTILO ESPECIAL: PÁGINA TOTALMENTE VERDE
+   ========================================= */
+
+body.pagina-verde {
+    background-color: var(--cor-primaria);
+    color: #fff;
+}
+
+body.pagina-verde .card {
+    background-color: #fff;
+    color: var(--cor-cinza);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+body.pagina-verde .card:hover {
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+body.pagina-verde .foto-produto {
+    border: none; 
+}
+
+body.pagina-verde .titulo-pagina {
+    color: #fff;
+    border-bottom-color: #fff;
+}
+
+body.pagina-verde header {
+    box-shadow: none;
+}
+
+/* =========================================
+   MEDIA QUERIES (AJUSTES FINAIS PARA CELULAR)
+   ========================================= */
+@media (max-width: 600px) {
+    .container {
+        padding: 30px 15px;
+    }
+    
+    header {
+        position: relative; /* No celular, as vezes é melhor o menu não ficar fixo se for muito alto */
+    }
+
+    nav ul {
+        gap: 10px;
+    }
+    
+    nav a {
+        font-size: 0.85rem;
+        padding: 8px;
+        background-color: rgba(255,255,255,0.2); /* Fundo leve nos botões no celular */
+        border-radius: 5px;
+    }
+}

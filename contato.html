@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato - Edson Lemes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🎅 Edson Lemes Produtos a Granel 🎄</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="produtos.html">Produtos</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="container">
+        <h2 class="titulo-pagina">Fale Conosco</h2>
+        
+        <div style="margin-bottom: 40px; font-size: 1.2rem;">
+            
+            <p style="margin-bottom: 20px;">
+                📍 R. Nicolau Paione 270 - Conj. Hab. Gilberto Rossetti, Mococa - SP
+            </p>
+
+            <p>
+                <a href="https://api.whatsapp.com/message/CYYJRWGIETUMJ1?autoload=1&app_absent=0" 
+                   target="_blank" 
+                   style="text-decoration: none; color: #25D366; font-weight: bold; display: inline-flex; align-items: center; padding: 10px 20px; border: 2px solid #25D366; border-radius: 30px; transition: background 0.3s;">
+                    <span style="font-size: 1.5rem; margin-right: 10px;">📞</span>
+                    Clique para chamar no WhatsApp
+                </a>
+            </p>
+        </div>
+
+        <form>
+            
+            
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Edson Lemes Produtos a Granel.</p>
+    </footer>
+
+    <div class="neve-container"></div>
+    <script>
+        function criarFlocoDeNeve() {
+            const floco = document.createElement('div');
+            floco.classList.add('floco-de-neve');
+            floco.innerHTML = '❄'; 
+            floco.style.left = Math.random() * 100 + 'vw';
+            floco.style.fontSize = (Math.random() * 1 + 0.5) + 'em';
+            floco.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.querySelector('.neve-container').appendChild(floco);
+            setTimeout(() => { floco.remove(); }, 5000);
+        }
+        setInterval(criarFlocoDeNeve, 100);
+    </script>
+
+</body>
+</html>
